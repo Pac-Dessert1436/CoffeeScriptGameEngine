@@ -103,7 +103,7 @@ Compile the CoffeeScript sources to JavaScript:
 node_modules\.bin\coffee -c CoffeeScriptGameEngine.coffee index.coffee
 
 # alternatively:
-npx coffee CoffeeScriptGameEngine.coffee index.coffee
+npx coffee -c CoffeeScriptGameEngine.coffee index.coffee
 ```
 
 Then open `index.html` in a browser. Alternatively, serve the folder with any static server:
