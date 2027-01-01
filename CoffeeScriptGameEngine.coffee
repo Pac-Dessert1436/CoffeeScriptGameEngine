@@ -11,13 +11,13 @@ class CoffeeScriptGameEngine
         @touchPosition = null
         @_bindInput()
 
+    # Screen properties
     screenWidth: -> @canvas.width
     screenHeight: -> @canvas.height
 
+    # Game lifecycle methods to be overridden by the user
     initialize: ->
-
-    update: (deltaTime) -> _ = deltaTime
-
+    update: (dt) -> _ = dt
     draw: (ctx) -> _ = ctx
 
     start: ->
@@ -130,10 +130,10 @@ class Rectangle
 class Sprite
     constructor: (@image, @x = 0, @y = 0, @width = null, @height = null) ->
 
-    draw: (context) ->
+    draw: (ctx) ->
         w = @width or @image.width
         h = @height or @image.height
-        context.drawImage(@image, @x, @y, w, h)
+        ctx.drawImage(@image, @x, @y, w, h)
 
 class SpriteSheet
     constructor: (@image, @frameWidth, @frameHeight) ->
@@ -155,9 +155,9 @@ class Animation
         @timer = 0
         @playing = true
 
-    update: (deltaTime) ->
+    update: (dt) ->
         return unless @playing
-        @timer += deltaTime
+        @timer += dt
         if @timer >= @frameDuration
             @timer = 0
             @currentIndex = (@currentIndex + 1) % @frameIndices.length
@@ -166,11 +166,11 @@ class Animation
         index = @frameIndices[@currentIndex]
         @spriteSheet.getFrame(index)
 
-    draw: (context, x, y, width, height) ->
+    draw: (ctx, x, y, width, height) ->
         frame = @getCurrentFrame()
         w = width or frame.width
         h = height or frame.height
-        context.drawImage(
+        ctx.drawImage(
             @spriteSheet.image,
             frame.x, frame.y, frame.width, frame.height,
             x, y, w, h
@@ -196,15 +196,15 @@ class AudioPlayer
 class Font
     constructor: (@family = 'Arial', @size = 16, @color = '#000000') ->
 
-    draw: (context, text, x, y) ->
-        context.fillStyle = @color
-        context.font = "#{@size}px #{@family}"
-        context.textBaseline = 'top'
-        context.fillText(text, x, y)
+    draw: (ctx, text, x, y) ->
+        ctx.fillStyle = @color
+        ctx.font = "#{@size}px #{@family}"
+        ctx.textBaseline = 'top'
+        ctx.fillText(text, x, y)
 
-    measure: (context, text) ->
-        context.font = "#{@size}px #{@family}"
-        context.measureText(text).width
+    measure: (ctx, text) ->
+        ctx.font = "#{@size}px #{@family}"
+        ctx.measureText(text).width
 
 if typeof module isnt 'undefined' and module.exports?
     module.exports =

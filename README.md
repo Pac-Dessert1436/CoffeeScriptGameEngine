@@ -37,15 +37,15 @@ class MyGame extends Engine
             speed: 200
         @label = new Font('Arial', 20, '#ffffff')
 
-    update: (deltaTime) ->
+    update: (dt) ->
         if @isMovingLeft()
-            @player.x -= @player.speed * deltaTime
+            @player.x -= @player.speed * dt
         if @isMovingRight()
-            @player.x += @player.speed * deltaTime
+            @player.x += @player.speed * dt
         if @isMovingUp()
-            @player.y -= @player.speed * deltaTime
+            @player.y -= @player.speed * dt
         if @isMovingDown()
-            @player.y += @player.speed * deltaTime
+            @player.y += @player.speed * dt
         if @isTouchActive()
             pos = @getTouchPosition()
             @player.x = pos.x
